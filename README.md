@@ -1,0 +1,25 @@
+## Promote To Rogue
+
+開発にあたっての諸注意
+
+### Requrements
+
+- Node.js
+
+### Usage
+
+```bash
+git clone
+
+cd ptrogue
+npm install
+npm run dev
+```
+
+### Git Branches & Pull Requests
+
+[GitHub Flow](https://docs.github.com/ja/get-started/using-github/github-flow) に準拠すること。
+
+### Git Commit Message
+
+[Semantic Commit Messages](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716) に準拠すること。
