@@ -16,6 +16,10 @@ npm install
 npm run dev
 ```
 
+### Phaser Documents
+
+Phaser についてわからないことは [ドキュメント](https://phaser.io/oss/docs) を参照すること。
+
 ### Git Branches & Pull Requests
 
 [GitHub Flow](https://docs.github.com/ja/get-started/using-github/github-flow) に準拠すること。
