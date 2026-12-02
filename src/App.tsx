@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { IRefPhaserGame, PhaserGame } from './PhaserGame';
-import { MainMenu } from './game/scenes/MainMenu';
+import { MainMenu } from './game/ui/MainMenu';
 
 function App()
 {
