@@ -4,6 +4,13 @@ import { PixelButton } from './components/PixelButton';
 import { PixelFrame } from './components/PixelFrame';
 import { PALETTE, PALETTE_HEX, SCREEN, makeTextStyle } from './theme';
 
+interface IGameOverData
+{
+    round?: number;
+    score?: number;
+    winner?: 'white' | 'black' | 'draw' | null;
+}
+
 export class GameOver extends Scene
 {
     constructor ()
@@ -11,7 +18,7 @@ export class GameOver extends Scene
         super('GameOver');
     }
 
-    create ()
+    create (data: IGameOverData = {})
     {
         this.cameras.main.setBackgroundColor(PALETTE.darkest);
 
@@ -26,13 +33,14 @@ export class GameOver extends Scene
 
         this.add.image(SCREEN.centerX, 268, 'podium').setScale(4);
 
-        this.add.text(SCREEN.centerX, 336, 'RUN ENDED', makeTextStyle(42, PALETTE_HEX.white, { bold: true }))
+        const title = data.winner === 'draw' ? 'DRAW' : 'RUN ENDED';
+        this.add.text(SCREEN.centerX, 336, title, makeTextStyle(42, PALETTE_HEX.white, { bold: true }))
             .setOrigin(0.5);
 
         this.add.text(
             SCREEN.centerX,
             396,
-            'FLOOR REACHED : 01   •   CAPTURES : 04',
+            `FLOOR REACHED : ${String(data.round ?? 1).padStart(2, '0')}   •   SCORE : ${data.score ?? 0}`,
             makeTextStyle(16, PALETTE_HEX.light)
         ).setOrigin(0.5);
 

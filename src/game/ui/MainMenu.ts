@@ -85,7 +85,7 @@ export class MainMenu extends Scene
         this.add.text(SCREEN.centerX, 194, 'PROMOTE TO ROGUE', makeTextStyle(46, PALETTE_HEX.white, { bold: true }))
             .setOrigin(0.5);
 
-        this.add.text(SCREEN.centerX, 244, '= R O G U E  //  UI MOCKUP', makeTextStyle(18, PALETTE_HEX.lightMid, { bold: true }))
+        this.add.text(SCREEN.centerX, 244, '= R O G U E  //  PLAYABLE PREVIEW', makeTextStyle(18, PALETTE_HEX.lightMid, { bold: true }))
             .setOrigin(0.5);
 
         const spacing = 56;
@@ -161,7 +161,7 @@ export class MainMenu extends Scene
         const tip = this.add.text(
             -62,
             40,
-            'Click START RUN to\npreview the Battle UI.',
+            'Click START RUN to\nplay a match.',
             makeTextStyle(14, PALETTE_HEX.white, { lineSpacing: 6 })
         );
 
