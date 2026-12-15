@@ -1,12 +1,11 @@
-import { EventBus } from '../EventBus';
 import { Scene } from 'phaser';
+import { EventBus } from '../EventBus';
+import { PixelButton } from './components/PixelButton';
+import { PixelFrame } from './components/PixelFrame';
+import { PALETTE, PALETTE_HEX, SCREEN, makeTextStyle } from './theme';
 
 export class GameOver extends Scene
 {
-    camera: Phaser.Cameras.Scene2D.Camera;
-    background: Phaser.GameObjects.Image;
-    gameOverText : Phaser.GameObjects.Text;
-
     constructor ()
     {
         super('GameOver');
@@ -14,22 +13,57 @@ export class GameOver extends Scene
 
     create ()
     {
-        this.camera = this.cameras.main
-        this.camera.setBackgroundColor(0xff0000);
+        this.cameras.main.setBackgroundColor(PALETTE.darkest);
 
-        this.background = this.add.image(512, 384, 'background');
-        this.background.setAlpha(0.5);
+        new PixelFrame(this, {
+            x: SCREEN.centerX,
+            y: SCREEN.centerY,
+            width: 520,
+            height: 360,
+            tileScale: 3,
+            tint: PALETTE.darker
+        });
 
-        this.gameOverText = this.add.text(512, 384, 'Game Over', {
-            fontFamily: 'Arial Black', fontSize: 64, color: '#ffffff',
-            stroke: '#000000', strokeThickness: 8,
-            align: 'center'
-        }).setOrigin(0.5).setDepth(100);
-        
+        this.add.image(SCREEN.centerX, 268, 'podium').setScale(4);
+
+        this.add.text(SCREEN.centerX, 336, 'RUN ENDED', makeTextStyle(42, PALETTE_HEX.white, { bold: true }))
+            .setOrigin(0.5);
+
+        this.add.text(
+            SCREEN.centerX,
+            396,
+            'FLOOR REACHED : 01   •   CAPTURES : 04',
+            makeTextStyle(16, PALETTE_HEX.light)
+        ).setOrigin(0.5);
+
+        new PixelButton(this, {
+            x: SCREEN.centerX - 100,
+            y: 482,
+            width: 180,
+            height: 54,
+            label: 'RETRY',
+            iconKey: 'CrossSowrd',
+            iconScale: 2,
+            fontSize: 18,
+            onClick: () => this.scene.start('Game')
+        });
+
+        new PixelButton(this, {
+            x: SCREEN.centerX + 100,
+            y: 482,
+            width: 180,
+            height: 54,
+            label: 'HOME',
+            iconKey: 'home',
+            iconScale: 2,
+            fontSize: 18,
+            onClick: () => this.scene.start('MainMenu')
+        });
+
         EventBus.emit('current-scene-ready', this);
     }
 
-    changeScene ()
+    public changeScene (): void
     {
         this.scene.start('MainMenu');
     }
