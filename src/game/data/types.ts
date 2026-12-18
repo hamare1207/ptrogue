@@ -121,6 +121,15 @@ export interface IGameState
     data: Record<string, unknown>;
 }
 
+/** UI 演出・ポップアップ通知用のゲームイベント */
+export type GameEvent =
+    | { type: 'move'; from: IPosition; to: IPosition; piece: IPieceSnapshot }
+    | { type: 'capture'; at: IPosition; captured: IPieceSnapshot; scoreAdded: number }
+    | { type: 'promotion'; at: IPosition; toType: PromotionType }
+    | { type: 'castle'; side: 'kingside' | 'queenside'; color: Color }
+    | { type: 'perk-effect'; perkId: string; at: IPosition }
+    | { type: 'status'; kind: 'check' | 'checkmate' | 'stalemate' | 'draw' | 'resign' | 'round-clear' };
+
 // ============================================================
 // ローグライク要素
 // ============================================================
